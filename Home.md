@@ -1,1 +1,1 @@
-Welcome to the pylo wiki!
+Welcome to the ILLUMIO-PYLO wiki!
