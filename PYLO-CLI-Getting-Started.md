@@ -1,6 +1,5 @@
 PYLO comes with a set of utilities ready to use with any sort of Python/scripting knowledge.
 
-# Getting started
 
 ## 1. Installing PYLO-CLI
 2 options are available to you:
@@ -9,6 +8,9 @@ PYLO comes with a set of utilities ready to use with any sort of Python/scriptin
 Provided you are familiar with Python, you can use pip to install 'illumio-pylo' package. Command line as follow:
 
 ```python -m pip install illumio-pylo```
+
+### Use precompiled binaries (Windows only)
+As a Windows user, you can download pylo-cli.exe from the release page [here](https://github.com/cpainchaud/pylo/releases)
 
 
 ## 2. Creating PCE Profiles
@@ -53,5 +55,23 @@ cred-manager list
  ilo-demo28          demotest28.ilabs.io:8443                 api_xxxx  C:\Users\xxxx/.pylo/credentials.json
  scp3-test           scp3.illum.io:443                        api_xxxx  C:\Users\xxxx/.pylo/credentials.json
 ```
+And even test it:
+```
+_>cred-manager test 
+* Started Pylo CLI version 0.3.1
+**** CRED-MANAGER UTILITY ****
+* Profile Tester command
+> Input a Profile Name to test (ie: prod-pce): test-prod
+Selected profile:
+ - Name: kpmg-prod
+ - FQDN: eu-scp13.illum.io
+ - Port: 443
+ - Org ID: 3670019
+ - API User: api_1xxxxx
+ - Verify SSL: True
+* Testing credential...OK!
+```
+
+
 
 
