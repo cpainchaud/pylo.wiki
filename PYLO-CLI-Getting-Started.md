@@ -57,7 +57,7 @@ cred-manager list
 ```
 And even test it:
 ```
-_>cred-manager test 
+_> cred-manager test 
 * Started Pylo CLI version 0.3.1
 **** CRED-MANAGER UTILITY ****
 * Profile Tester command
