@@ -72,6 +72,74 @@ Selected profile:
 * Testing credential...OK!
 ```
 
+## 3. PYLO-CLI syntax
+General syntax is:
+```
+pylo-cli --pce **<PROFILE_NAME>**  **<COMMAND>** [options...]
+```
+Example:
+```
+pylo-cli --pce company-prod workload-import --input-file import.xlsx
+```
+Hopefully this program is using standard arguments helper, available with --help:
+```
+_> pylo-cli --help
+usage: cli [-h] [--pce PCE] [--debug] [--use-cache] [--version]
+           {rule-export,workload-used-in-rules-finder,workload-update,ven-duplicate-remover,workload-export,iplist-import,pce-objects-cache-updater,ven-upgrade,workload-import,ven-idle-to-visibility,workload-reset-ven-names-to-null,cred-manager,iplist-analyzer,ven-compatibility-report-export}
+           ...
 
+PYLO-CLI: Illumio API&More Command Line Interface
 
+positional arguments:
+  {rule-export,workload-used-in-rules-finder,workload-update,ven-duplicate-remover,workload-export,iplist-import,pce-objects-cache-updater,ven-upgrade,workload-import,ven-idle-to-visibility,workload-reset-ven-names-to-null,cred-manager,iplist-analyzer,ven-compatibility-report-export}
+    rule-export
+    workload-used-in-rules-finder
+    workload-update
+    ven-duplicate-remover
+    workload-export
+    iplist-import
+    pce-objects-cache-updater
+    ven-upgrade
+    workload-import
+    ven-idle-to-visibility
+    workload-reset-ven-names-to-null
+    cred-manager
+    iplist-analyzer
+    ven-compatibility-report-export
 
+options:
+  -h, --help            show this help message and exit
+  --pce PCE             hostname of the PCE
+  --debug               Enables extra debugging output in Pylo framework
+  --use-cache           For developers only
+  --version             Prints the version of the Pylo CLI
+
+```
+
+Also each utility has its own help menu and so on:
+```
+_> pylo-cli cred-manager --help
+usage: cli cred-manager [-h] {list,test,create} ...
+
+positional arguments:
+  {list,test,create}
+    list              List all credentials
+    test              Test a credential
+    create            Create a new credential
+
+options:
+  -h, --help          show this help message and exit
+
+_> pylo-cli cred-manager create --help
+usage: cli cred-manager create [-h] [--name NAME] [--fqdn FQDN] [--port PORT] [--org ORG] [--api-user API_USER] [--verify-ssl VERIFY_SSL]
+
+options:
+  -h, --help            show this help message and exit
+  --name NAME           Name of the credential
+  --fqdn FQDN           FQDN of the PCE
+  --port PORT           Port of the PCE
+  --org ORG             Organization ID
+  --api-user API_USER   API user
+  --verify-ssl VERIFY_SSL
+                        Verify SSL
+```
