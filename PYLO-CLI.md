@@ -8,7 +8,7 @@ PYLO comes with a set of utilities ready to use with any sort of Python/scriptin
 ### Install 'illumio-pylo' with Python pip
 Provided you are familiar with Python, you can use pip to install 'illumio-pylo' package. Command line as follow:
 
-``python -m pip install illumio-pylo``
+```python -m pip install illumio-pylo```
 
 
 ## 2. Creating PCE Profiles
@@ -18,5 +18,40 @@ Since the main purpose of PYLO and its utilities is to manipulate Illumio PCE da
 Start by logging into your Illumio PCE admin console and create an API user and key. Take note of both them as well as the Organization ID.
 
 ### Use PYLO-CLI credential-manager to create and save the profile
+```
+_> pylo-cli cred-manager create 
+* Started Pylo CLI version 0.3.1
+**** CRED-MANAGER UTILITY ****
+> Input a Profile Name (ie: prod-pce): my-new-test-profile
+* Checking if a credential with the same name already exists...OK!
+> PCE FQDN (ie: pce1.mycompany.com): scp3.illum.io
+> PCE Port (ie: 8443): 443
+> Organization ID: 15225
+> API User: api_xxxx
+> Verify SSL/TLS certificate? Y/N: y
+
+Recap:
+Name: my-new-test-profile
+FQDN: scp3.illum.io
+Port: 443
+Org ID: 15225
+API User: api_xxxx
+Verify SSL: True
+
+> API Key: **** hidden input ****
+> Encrypt API? Y/N: n
+> Create in current workdir (C:\Users\christophe.painchaud\Documents\repos\pylo-workdir)? If not then user homedir will be used.   Y/N : y
+* Creating credential...OK! (C:\Users\christophe.painchaud\Documents\repos\pylo-workdir\credentials.json)
+```
+You can then confirm your profile was created:
+```
+_> pylo-cli credential-manager list
+cred-manager list 
+* Started Pylo CLI version 0.3.1
+**** CRED-MANAGER UTILITY ****
+ Name                URL                                      API User               Originating File         
+ ilo-demo28          demotest28.ilabs.io:8443                 api_xxxx  C:\Users\xxxx/.pylo/credentials.json
+ scp3-test           scp3.illum.io:443                        api_xxxx  C:\Users\xxxx/.pylo/credentials.json
+```
 
 
