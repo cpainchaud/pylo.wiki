@@ -5,7 +5,7 @@ You will need a CSV or Excel file as an input
 You can find templates [Excel Template](https://github.com/cpainchaud/pylo/blob/master/illumio_pylo/utilities/resources/workloads-import-example.xlsx) or
 here [CSV Template](https://github.com/cpainchaud/pylo/blob/master/illumio_pylo/utilities/resources/workloads-import-example.csv)
 
-The important columns are  and must be named exactly 'hostname', 'label_<label_dimension>' (ie: label_role) and of course 'ip' as a list of comma (,) separated list of IP address for the workload to be created.
+The important columns are  and must be named exactly 'hostname', 'label:<label_dimension>' (ie: label:role) and of course 'ip' as a list of comma (,) separated list of IP address for the workload to be created.
 ## Overview of the logic
 Program will download existing labels and workloads from the PCE then parse the Excel and CSV and make some sanity checks:
 * hostnames from the CSV are not colliding with some workloads in the PCE, if so it will ignore these entry (can be controller via collision control options in the cli arguments)
