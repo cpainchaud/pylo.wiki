@@ -23,7 +23,7 @@ Program will download existing labels and workloads from the PCE then parse the 
         pylo-cli --pce prod-pce workload-import -i import.xlsx --proceed-with-creation
 ***
 ***
-# Workload-Export
+# workload-Export
 Export workloads to a CSV/Excel file.
 
 ## Overview of the logic
